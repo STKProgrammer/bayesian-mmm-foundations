@@ -25,15 +25,16 @@ A chronological record of concepts studied, synthetic experiments executed, stat
 
 ## Sessions
 
-### 2026-12-28 — [Stage 0] Repository Scaffolding & Governance Setup
-- **Commit & Environment:** baseline `e212232` (`[update after Step 0 commit]`) | Python `3.12.16` | `uv 0.13.9` | Heavy modeling libraries: none installed yet (R deferred to Stage 6).
-- **Concept:** Research repository architecture, reproducibility conventions, and separation of the three MMM tracks (`PyMC-Marketing`, `Google Meridian`, `Meta Robyn`).
+### 2026-12-28 — [Stage 0 / 0.5] Repository Scaffolding, Alignment Audit & Initial Bibliography
+- **Commit & Environment:** Step 0 scaffolding `75960f8` (plus Stage 0.5 bibliography & minimal `uv` update pending commit) | Python `3.12.16` | `uv 0.13.9` (`pyproject.toml`, `.python-version`, `uv.lock`) | Heavy modeling libraries: none installed yet (R deferred to Stage 6).
+- **Concept:** Research repository governance, reproducibility conventions, three-track separation (`PyMC-Marketing`, `Google Meridian`, `Meta Robyn`), repository alignment audit, and initial bibliography curation with explicit `[TO VERIFY]` tracking.
 - **What I Understood (in my own words):**
-  - `[To be completed by author after reviewing Step 0 files.]`
+  - `[To be completed by author after reviewing Stage 0 / 0.5 files.]`
 - **Marketing Intuition vs. Statistical Rigor:**
   - *Marketing perspective:* Stakeholders want actionable channel ROAS and budget recommendations quickly.
-  - *Statistical reality / constraint:* Without a clean experimental protocol, locked environments, synthetic ground-truth validation, and explicit causal assumptions, MMM outputs risk becoming unrepeatable curve-fitting.
+  - *Statistical reality / constraint:* Without a clean experimental protocol, locked environments, synthetic ground-truth validation, and strict bibliographic provenance (distinguishing peer-reviewed/research literature from secondary practical guides), MMM outputs risk becoming unrepeatable curve-fitting.
 - **Errors, Pitfalls & Surprises:**
-  - Audited workspace before writing files: confirmed `Apache-2.0` license already existed and repository slug is `bayesian-mmm-foundations`; confirmed `uv` is available and R is not yet installed.
+  - Alignment audit confirmed consistent slug `bayesian-mmm-foundations` across all files, complete `.gitignore` exclusions (`*.nc`, `*.binpb`, `*.pkl`, `*.joblib`, `meridian_mmm/`, `artifacts/*` with `!artifacts/.gitkeep`), and standard verbatim `Apache-2.0` `LICENSE`.
+  - Maintained `[TO VERIFY]` labels explicitly on references missing complete author lists, years, or DOIs rather than guessing metadata.
 - **Open Questions (Future Paper / Advisor Discussion):**
-  - Which exact research question in `research/RESEARCH_QUESTIONS.md` will become the primary focus once synthetic recovery experiments (Stage 2–3) are completed?
+  - Which exact research question in `research/RESEARCH_QUESTIONS.md` will become the primary focus once synthetic recovery experiments (Stages 2–3) are completed?

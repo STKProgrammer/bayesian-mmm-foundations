@@ -16,8 +16,8 @@ The three modeling tracks are intentionally kept **separate** to preserve clean 
   Frequentist comparative baseline combining ridge regression with multi-objective evolutionary optimization (non-Bayesian; relies on Python `Nevergrad`). Deferred until Stage 6 to keep the initial Python environment minimal.
 
 ## Environment Baseline
-- **Python:** `3.12.16` (within the `3.11–3.13` window; exact framework compatibility to be verified per stage).
-- **Environment Manager:** `uv` (`uv.lock` reproducibility once packages are added).
+- **Python:** `3.12.16` (`.python-version` pinned to `3.12`, `requires-python = ">=3.11,<3.14"`).
+- **Environment Manager:** `uv` (`pyproject.toml` + `uv.lock` initialized with zero heavy modeling dependencies yet; scientific/modeling packages added incrementally per stage).
 - **R Runtime:** Not installed yet (deferred to Stage 6).
 
 ## Repository Structure
@@ -27,12 +27,15 @@ The three modeling tracks are intentionally kept **separate** to preserve clean 
 ├── LEARNING_LOG.md                  # Chronological study log and research reflections
 ├── LICENSE                          # Apache License 2.0
 ├── README.md                        # Project overview and progress tracker
+├── pyproject.toml                   # Minimal uv project configuration
+├── uv.lock                          # Locked dependency graph (uv)
+├── .python-version                  # Pinned Python version (3.12)
 ├── .gitignore                       # Exclusions for Python, Jupyter, R, data, and traces
 ├── docs/
 │   ├── CONVENTIONS.md               # Naming, Git, experiment format, and reproducibility rules
 │   └── ROADMAP.md                   # Stage-by-stage curriculum (Stage 0 -> Stage 7)
 ├── research/
-│   ├── BIBLIOGRAPHY.md              # Structured literature index ([TO ADD] / [TO VERIFY])
+│   ├── BIBLIOGRAPHY.md              # Structured literature index (verified primary sources + [TO ADD])
 │   ├── LITERATURE_MATRIX.md         # Paper-by-paper synthesis matrix
 │   └── RESEARCH_QUESTIONS.md        # Candidate thesis / paper directions
 ├── 00_setup/                        # Environment notes and repository metadata
@@ -50,7 +53,7 @@ Legend: `[ ]` Not started · `[~]` In progress · `[x]` Completed
 
 | Stage | Scope | Status | Notes |
 | :---: | :--- | :---: | :--- |
-| **0** | Setup, environment audit, conventions, license & bibliography | `[~]` | Scaffolding & governance created; `uv` init & initial verified bibliography pending |
+| **0** | Setup, environment audit, conventions, license & bibliography | `[x]` | Scaffolding (`75960f8`), `uv` init (`pyproject.toml`/`uv.lock`), alignment audit & initial bibliography populated |
 | **1** | Foundations: classical vs Bayesian MMM, Bayes' theorem, causal DAGs | `[ ]` | — |
 | **2** | MMM mechanics & synthetic DGP (adstock, saturation, identifiability, controls) | `[ ]` | — |
 | **3** | MCMC & diagnostics (`R-hat`, ESS, divergences, prior/posterior predictive checks) | `[ ]` | — |
