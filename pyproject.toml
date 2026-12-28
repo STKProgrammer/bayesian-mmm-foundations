@@ -1,0 +1,14 @@
+[project]
+name = "bayesian-mmm-foundations"
+version = "0.1.0"
+description = "Structured learning lab and reproducible research foundation for Bayesian Marketing Mix Modeling."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = []
+
+[tool.uv]
+package = false
