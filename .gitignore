@@ -1,0 +1,70 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments & packaging
+.venv/
+venv/
+env/
+ENV/
+.uv-cache/
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# R & RStudio (Track 3 — Stage 6)
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Bayesian traces, serialized models & heavy artifacts
+*.nc
+*.netcdf
+*.binpb
+*.pkl
+*.pickle
+*.joblib
+*.rds
+*.RData
+
+# Generated output directories
+artifacts/*
+!artifacts/.gitkeep
+meridian_mmm/
+**/meridian_mmm/
+
+# Data files (keep folder structure via .gitkeep; commit small metadata/checksums explicitly if needed)
+04_data/raw/*
+!04_data/raw/.gitkeep
+04_data/synthetic/*
+!04_data/synthetic/.gitkeep
+04_data/processed/*
+!04_data/processed/.gitkeep
+*.parquet
+*.feather
+*.h5
+*.hdf5
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
