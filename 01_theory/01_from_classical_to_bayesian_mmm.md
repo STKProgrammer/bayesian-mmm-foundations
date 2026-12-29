@@ -33,3 +33,7 @@ python3 02_guided_practice/01_classic_vs_bayesian.py
 *(Optional formula)*: $p(\text{ROAS} \mid \text{data}) \propto p(\text{data} \mid \text{ROAS}) \cdot p(\text{ROAS})$ — plain text: `posterior proportional_to likelihood * prior`, which for a normal mean becomes `roas_bayesian = (prior * prior_weight + new_data * new_weeks) / (prior_weight + new_weeks)`.
 
 </details>
+
+## 5. Prompt for Your Real Data
+> *Copy and apply on your own private marketing dataset (never commit real/client data to this repo):*
+> "Look at my weekly spend and revenue CSV for `[CHANNEL_NAME]`. Compare the historical average ROAS from the past 6–12 months (`Prior`) against the last 4 weeks (`New data`). Compute both the Classical estimate (last 4 weeks only) and a simple precision-weighted Bayesian update, explain how much weight each source gets, and flag whether 4 weeks is enough evidence to change budget."
