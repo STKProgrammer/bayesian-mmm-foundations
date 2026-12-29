@@ -11,13 +11,13 @@ Progressive plan from initial repository setup (Stage 0) to applied research syn
 - Initialize minimal `uv` project configuration when moving to executable experiments (no heavy modeling dependencies installed prematurely).
 
 ## Stage 1 — Foundations: From Classical to Bayesian MMM & Causal Inference
-- Classical econometric regression for marketing response and its limitations (collinearity, regularization bias, lack of full uncertainty propagation).
-- Bayes' theorem in regression: priors, likelihood, posterior, and posterior predictive distributions.
-- Prior discipline: weakly informative priors vs domain-informed priors and prior predictive checks.
+- **Baseline 0 — Classical OLS (linear and log-log):** simple econometric starting point for marketing response (linear marginal ROAS vs. log-log constant elasticity) and its limitations under collinearity, noise, and unobserved confounders.
+- Bayes' theorem in marketing response: priors, likelihood, posterior, and posterior predictive distributions.
+- Prior discipline: weakly informative priors vs. domain-informed priors and prior predictive checks.
 - Causal inference foundations for MMM: Directed Acyclic Graphs (DAGs), confounding (seasonality, demand shocks, promotions), selection bias, and endogeneity of media spend (e.g., budget targeting and reverse causality).
 
 ## Stage 2 — MMM Mechanics & Synthetic Simulator (DGP with Known Ground Truth)
-- Designing a clean, deterministic synthetic Data Generating Process (`src/`) with known true parameters.
+- Designing a clean, deterministic synthetic Data Generating Process (`src/`) with known true parameters; benchmarking **Baseline 0 (OLS linear & log-log)** against nonlinear dynamics.
 - **Adstock (carryover):** geometric decay, delayed/Weibull adstock `[TO VERIFY parameterization per framework]`, and lag truncation.
 - **Saturation (shape / diminishing returns):** Hill function, logistic/Michaelis–Menten forms, and spend scaling.
 - **Identifiability:** coupling between adstock decay, saturation half-saturation point, and channel slope under correlated spend series.
@@ -50,7 +50,7 @@ Progressive plan from initial repository setup (Stage 0) to applied research syn
 - Structured methodological comparison on identical synthetic ground truth: Bayesian posterior uncertainty (`PyMC-Marketing` / `Meridian`) vs Pareto-front frequentist solutions (`Meta Robyn`).
 
 ## Stage 7 — Advanced Directions & Research Paper Preparation
-- Time-varying media effects (e.g., Gaussian Processes / state-space media coefficients).
+- Time-varying media effects (e.g., Gaussian Processes / state-space media coefficients, plus optional extension with **Orbit** Kernel-based Time-Varying Regression `KTR` — maintenance status and Python 3.12 compatibility `[TO VERIFY]`).
 - Demand–marketing interactions and endogenous spend allocation.
 - Integrated attribution bridging MMM and Multi-Touch Attribution (MTA) / incrementality experiments.
 - Structural estimation from geo-experiments.
