@@ -58,7 +58,7 @@ Legend: `[ ]` Not started · `[~]` In progress · `[x]` Completed
 | Stage | Scope | Status | Notes |
 | :---: | :--- | :---: | :--- |
 | **0** | Setup, environment audit, conventions, license & bibliography | `[x]` | Scaffolding (`75960f8`), `uv` init (`5fc2d1e`), alignment audit & verified bibliography (`cb136d4`) |
-| **1** | Foundations: Baseline 0 OLS (linear/log-log), classical vs Bayesian MMM, causal DAGs | `[~]` | Stage 1.1 interactive playground & theory note created; learner experiments pending |
+| **1** | Foundations: Baseline 0 OLS (linear/log-log), classical vs Bayesian MMM, causal DAGs | `[~]` | Micro-lesson 1.1 completed (`Classical vs. Bayesian MMM`); 1.2–1.4 upcoming |
 | **2** | MMM mechanics & synthetic DGP (Baseline 0 vs adstock, saturation, identifiability, controls) | `[ ]` | — |
 | **3** | MCMC & diagnostics (`R-hat`, ESS, divergences, prior/posterior predictive checks) | `[ ]` | — |
 | **4** | Track 1 — `PyMC-Marketing` (baseline, ROAS/mROAS, calibration, optimization) | `[ ]` | — |

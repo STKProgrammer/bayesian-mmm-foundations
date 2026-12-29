@@ -38,3 +38,17 @@ A chronological record of concepts studied, synthetic experiments executed, stat
   - Maintained `[TO VERIFY]` labels explicitly on references missing complete author lists, years, or DOIs rather than guessing metadata.
 - **Open Questions (Future Paper / Advisor Discussion):**
   - Which exact research question in `research/RESEARCH_QUESTIONS.md` will become the primary focus once synthetic recovery experiments (Stages 2–3) are completed?
+
+### 2026-12-29 — [Stage 1.1] Classical MMM vs. Bayesian MMM (Prior + New Data)
+- **Commit & Environment:** previous `cb9cb09` -> Stage 1.1 closure commit | Python `3.12.16` | `uv 0.13.9` | Standard library only (no heavy modeling libraries installed).
+- **Concept:** Core difference between Classical MMM (reacts 100% to new noisy data) and Bayesian MMM (blends documented prior evidence with new data weighted by sample strength).
+- **What I Understood (in my own words):**
+  - Adopted Duolingo-style micro-learning: clean English on public GitHub (`01_theory/`, `02_guided_practice/`) paired with a gitignored local Romanian mirror (`study_ro/`) and hands-on mini-exercises with collapsible answers.
+  - Verified intuition via quick check (answer **C**): 2 noisy weeks at `ROAS = 4.5` nudge a Bayesian estimate cautiously upward from a `2.0` prior rather than jumping blindly to `4.5` or freezing at `2.0`.
+- **Marketing Intuition vs. Statistical Rigor:**
+  - *Marketing perspective:* Short hot streaks (2–4 weeks) often tempt teams to double budgets prematurely.
+  - *Statistical reality / constraint:* Precision-weighted Bayesian updating protects against small-sample noise while still letting strong, persistent data (e.g., 50 weeks) dominate the prior.
+- **Errors, Pitfalls & Surprises:**
+  - Archived the initial 300-line playground script into `02_guided_practice/archive/` after noticing overly complex code slows down conceptual intuition; replaced it with a 28-line focused script.
+- **Open Questions (Future Paper / Advisor Discussion):**
+  - How should `PRIOR_WEIGHT` be calibrated rigorously from real past lift tests or geo-experiments instead of arbitrary heuristics?

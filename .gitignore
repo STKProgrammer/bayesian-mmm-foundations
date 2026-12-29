@@ -61,6 +61,9 @@ meridian_mmm/
 *.h5
 *.hdf5
 
+# Local Romanian study mirror (never pushed to public GitHub)
+study_ro/
+
 # OS & editor files
 .DS_Store
 Thumbs.db

@@ -1,28 +1,28 @@
-# Micro-lecția 1.1: MMM Clasic vs. MMM Bayesian (Prior + Date noi)
-# Modifică cele 3 valori de mai jos și rulează din nou scriptul!
+# Micro-Lesson 1.1: Classical MMM vs. Bayesian MMM (Prior + New Data)
+# Edit the 3 variables below and re-run to see the balance shift!
 
-ROAS_ANTERIOR = 2.0      # Ce știai deja dintr-un test trecut (Prior)
-ROAS_LUNA_ASTA = 3.5     # Ce arată ultimele săptămâni de date (Date noi)
-SAPTAMANI_NOI = 4        # Încearcă: 2, 4, 20 sau 50 de săptămâni!
+PRIOR_ROAS = 2.0       # What you already knew from a past lift test (Prior)
+NEW_DATA_ROAS = 3.5    # What the latest weeks of data show (New data)
+NEW_WEEKS = 4          # Try: 2, 4, 20, or 50 weeks!
 
-# Câtă greutate are testul anterior (echivalent cu 10 săptămâni de date)
-GREUTATE_PRIOR = 10
+# Strength of the past test (equivalent to 10 weeks of data)
+PRIOR_WEIGHT = 10
 
-# 1. Modelul CLASIC: ignoră istoricul și crede 100% în datele noi
-roas_clasic = ROAS_LUNA_ASTA
+# 1. CLASSICAL estimate: ignores history and trusts new data 100%
+classical_roas = NEW_DATA_ROAS
 
-# 2. Modelul BAYESIAN: combină Prior-ul cu Datele noi, ponderat după greutate
-greutate_totala = GREUTATE_PRIOR + SAPTAMANI_NOI
-roas_bayesian = (
-    ROAS_ANTERIOR * GREUTATE_PRIOR + ROAS_LUNA_ASTA * SAPTAMANI_NOI
-) / greutate_totala
+# 2. BAYESIAN estimate: blends Prior and New Data weighted by evidence
+total_weight = PRIOR_WEIGHT + NEW_WEEKS
+bayesian_roas = (
+    PRIOR_ROAS * PRIOR_WEIGHT + NEW_DATA_ROAS * NEW_WEEKS
+) / total_weight
 
-procent_prior = (GREUTATE_PRIOR / greutate_totala) * 100
-procent_date_noi = (SAPTAMANI_NOI / greutate_totala) * 100
+prior_share = (PRIOR_WEIGHT / total_weight) * 100
+data_share = (NEW_WEEKS / total_weight) * 100
 
-print("=== REZULTAT: CLASIC vs. BAYESIAN ===")
-print(f"Prior (test anterior):  ROAS = {ROAS_ANTERIOR:.2f}  (greutate: {procent_prior:.0f}%)")
-print(f"Date noi ({SAPTAMANI_NOI:2d} săpt.):    ROAS = {ROAS_LUNA_ASTA:.2f}  (greutate: {procent_date_noi:.0f}%)")
-print("-" * 42)
-print(f"Estimare CLASIC:        ROAS = {roas_clasic:.2f}  (ignoră istoricul)")
-print(f"Estimare BAYESIAN:      ROAS = {roas_bayesian:.2f}  (combină ambele surse)")
+print("=== RESULT: CLASSICAL vs. BAYESIAN ===")
+print(f"Prior (past test):      ROAS = {PRIOR_ROAS:.2f}  (weight: {prior_share:.0f}%)")
+print(f"New data ({NEW_WEEKS:2d} weeks):     ROAS = {NEW_DATA_ROAS:.2f}  (weight: {data_share:.0f}%)")
+print("-" * 44)
+print(f"CLASSICAL estimate:     ROAS = {classical_roas:.2f}  (ignores history)")
+print(f"BAYESIAN estimate:      ROAS = {bayesian_roas:.2f}  (blends both sources)")
