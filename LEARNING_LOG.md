@@ -52,3 +52,17 @@ A chronological record of concepts studied, synthetic experiments executed, stat
   - Archived the initial 300-line playground script into `02_guided_practice/archive/` after noticing overly complex code slows down conceptual intuition; replaced it with a 28-line focused script.
 - **Open Questions (Future Paper / Advisor Discussion):**
   - How should `PRIOR_WEIGHT` be calibrated rigorously from real past lift tests or geo-experiments instead of arbitrary heuristics?
+
+### 2027-01-02 — [Stage 1.2] Credible Intervals & Decision Risk
+- **Commit & Environment:** `de9bdf7` -> Stage 1.2 closure commit | Python `3.12.16` | `uv 0.13.9` | Standard library only (no heavy modeling libraries installed).
+- **Concept:** Reporting 95% credible intervals (`CrI`) and downside probability (`P(ROAS < break-even)`) instead of relying on bare point estimates.
+- **What I Understood (in my own words):**
+  - Two channels with the exact same mean ROAS (`2.50`) can have completely different decision profiles: a low-spread channel (`[2.11, 2.89]`) is safe for scaling, while a high-spread channel (`[0.30, 4.62]`) carries substantial loss risk (`18.8%` at break-even `1.50`; `39.7%` at `2.20`) and belongs on a capped test budget.
+  - Answered quick check correctly (**B**): allocate large, predictable budget to the narrower interval safely above break-even, and use small controlled tests on wider-interval channels.
+- **Marketing Intuition vs. Statistical Rigor:**
+  - *Marketing perspective:* Higher mean ROAS looks tempting on a dashboard, but scaling a volatile or small-spend channel creates downside risk and hits diminishing returns.
+  - *Statistical reality / constraint:* Standard deviation measures spread in ROAS units (variance squared); weekly autocorrelation means naive i.i.d. resampling underestimates interval width (block resampling is safer), and no uncertainty interval turns observational last-click attribution into causal incrementality.
+- **Errors, Pitfalls & Surprises:**
+  - Tested tighter margin thresholds (`break-even = 2.20`) and reduced channel uncertainty (`0.30`) directly in `02_uncertainty_intervals.py`, seeing how sensitive downside risk is to true contribution margin.
+- **Open Questions (Future Paper / Advisor Discussion):**
+  - How do we propagate full posterior uncertainty (not just marginal channel intervals) into multi-channel budget optimization (linking to RQ6)?

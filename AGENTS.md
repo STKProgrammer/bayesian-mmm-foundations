@@ -23,7 +23,9 @@ These rules govern all sessions and contributions in `bayesian-mmm-foundations`.
      - 1–2 short hands-on prompts to test directly in the script (e.g., tweak 2 parameters and predict the result before running).
      - 1 quick **A / B / C** multiple-choice question.
      - Answer and brief explanation placed inside a collapsible Markdown block (`<details><summary>Check answer</summary>...</details>` in English; `<details><summary>Verifică răspunsul</summary>...</details>` in `study_ro/`).
-  5. **Real-Data Project Prompt (3–5 lines):** A short, copy-paste-ready prompt the learner can run on their own real marketing project/dataset (in a separate private workspace—never commit real/client data to this public repo) to apply that single micro-concept safely to real business numbers.
+  5. **Real-Data Project Prompt:**
+     - **Public GitHub (`01_theory/`):** short, generic 3–5 line prompt (no personal tooling/API specifics).
+     - **Interactive chat & local `study_ro/` mirror (gitignored):** extended, autonomous Romanian prompt tailored for an AI assistant with live API access (GA4, BigQuery, Google Ads, Meta Ads) so the learner can test that exact micro-concept on real business data without jumping ahead to full MMM frameworks. Never commit real/client data to this public repo.
 - **Stop-and-wait rule:** Present 1 micro-lesson at a time and wait for the learner's answer before moving to the next micro-lesson.
 - **Formal math comes separately:** Add an optional mini-block (*"For those who want the formula"* / *"Pentru cine vrea formula"*) with LaTeX + plain-text equivalent **only after** the learner confirms they understood the intuition.
 - **No unexplained jargon:** Never introduce terms like `MAP`, `identifiability`, `shrinkage`, `endogeneity`, `HDI`, `CrI`, `DGP`, `NRMSE`, or `DECOMP.RSSD` without explaining them in one simple sentence on first appearance.
